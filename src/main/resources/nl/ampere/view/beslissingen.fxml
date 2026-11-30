@@ -4,6 +4,8 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
@@ -39,6 +41,25 @@
 
             <Label styleClass="aantal" text="2 pauzes" />
         </HBox>
+
+        <!-- tabel met pauzes: 6 kolommen, rij 0 is de kop -->
+        <GridPane fx:id="tabel" styleClass="tabel">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="220" />
+                <ColumnConstraints prefWidth="150" />
+                <ColumnConstraints prefWidth="250" />
+                <ColumnConstraints prefWidth="180" />
+                <ColumnConstraints prefWidth="150" />
+                <ColumnConstraints prefWidth="162" />
+            </columnConstraints>
+
+            <Label maxWidth="Infinity" styleClass="kop" text="Apparaat" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <Label maxWidth="Infinity" styleClass="kop" text="Uit om" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label maxWidth="Infinity" styleClass="kop" text="Weer aan om" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <Label maxWidth="Infinity" styleClass="kop, rechts" text="Gemeten" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+            <Label maxWidth="Infinity" styleClass="kop, rechts" text="Limiet" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+            <Label maxWidth="Infinity" styleClass="kop, rechts" text="Duur" GridPane.columnIndex="5" GridPane.rowIndex="0" />
+        </GridPane>
 
     </VBox>
 

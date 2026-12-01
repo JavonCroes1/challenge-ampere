@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
-<StackPane fx:id="chart" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nl.ampere.controller.DashboardController">
+<StackPane fx:id="chart" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nl.ampere.controller.DashboardController">
     <VBox spacing="15" styleClass="dashboard">
         <Label alignment="CENTER" styleClass="dashboard-title" text="Dashboard" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP" />
         <VBox spacing="8" styleClass="statusBar">

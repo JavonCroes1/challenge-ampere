@@ -27,20 +27,23 @@
             <!-- datum -->
             <VBox spacing="6">
                 <Label styleClass="veldnaam" text="Datum" />
-                <TextField prefWidth="170" text="15-11-2026" />
+                <TextField fx:id="datumVeld" onAction="#filterAangepast" prefWidth="170" text="15-11-2026" />
             </VBox>
 
             <!-- apparaat -->
             <VBox spacing="6">
                 <Label styleClass="veldnaam" text="Apparaat" />
-                <ComboBox prefWidth="200" promptText="Alle apparaten" />
+                <ComboBox fx:id="apparaatKeuze" onAction="#filterAangepast" prefWidth="200" />
             </VBox>
 
             <!-- lege ruimte, zodat het aantal helemaal rechts komt -->
             <Region HBox.hgrow="ALWAYS" />
 
-            <Label styleClass="aantal" text="2 pauzes" />
+            <Label fx:id="aantalLabel" styleClass="aantal" text="2 pauzes" />
         </HBox>
+
+        <!-- foutmelding, alleen zichtbaar als de datum niet goed is -->
+        <Label fx:id="datumFout" managed="false" styleClass="fout" text="Vul de datum in als dd-mm-jjjj" visible="false" />
 
         <!-- tabel met pauzes: 6 kolommen, rij 0 is de kop -->
         <GridPane fx:id="tabel" styleClass="tabel">

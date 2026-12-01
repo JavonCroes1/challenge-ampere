@@ -280,6 +280,11 @@
     -fx-text-fill: #3d434d;
 }
 
+/* foutmelding onder de filterbalk: rood */
+.beslissingen .fout {
+    -fx-text-fill: #9b1c12;
+}
+
 /* ===== Beheer (Melik) ===== */
 
 /* Instellingen: velden lopen naar een volgende rij bij minder ruimte. */

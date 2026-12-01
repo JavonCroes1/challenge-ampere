@@ -10,7 +10,7 @@ import java.util.Locale;
 
 import static nl.ampere.controller.BeheerController.zichtbaar;
 
-/** Controle en bevestiging van ingevoerde instellingen, zonder gegevensbron of opslag. */
+/** Controleert en bevestigt de invoer in Beheer. */
 public class InstellingenController {
     @FXML private TextField limiet, weerAan, maxVoorrang;
     @FXML private Label limietFout, weerAanFout, voorrangFout;
@@ -18,12 +18,14 @@ public class InstellingenController {
     @FXML private Label oudeVoorrang, nieuweVoorrang, instellingenStatus;
     @FXML private VBox instellingenBevestiging;
 
-    // Alleen formulierstatus, geen NepData of permanente opslag.
     private record Waarden(double limiet, double weerAan, int maxVoorrang) {}
-    private Waarden bevestigd;
+    // JavaFX maakt bij terugkeer naar Beheer een nieuwe controller.
+    // De bevestigde waarden blijven daarom in het geheugen zolang de app draait.
+    private static Waarden bevestigd;
     private Waarden voorstel;
 
     @FXML public void initialize() {
+        toonBevestigdeWaarden();
         luister(limiet, limietFout);
         luister(weerAan, weerAanFout);
         luister(maxVoorrang, voorrangFout);
@@ -90,11 +92,15 @@ public class InstellingenController {
 
     @FXML private void annuleerInstellingen() {
         voorstel = null;
+        toonBevestigdeWaarden();
+        zichtbaar(instellingenBevestiging, false);
+        zichtbaar(instellingenStatus, false);
+    }
+
+    private void toonBevestigdeWaarden() {
         limiet.setText(bevestigd == null ? "" : getal(bevestigd.limiet()));
         weerAan.setText(bevestigd == null ? "" : getal(bevestigd.weerAan()));
         maxVoorrang.setText(bevestigd == null ? "" : Integer.toString(bevestigd.maxVoorrang()));
-        zichtbaar(instellingenBevestiging, false);
-        zichtbaar(instellingenStatus, false);
     }
 
     private static Double leesGetal(TextField veld) {

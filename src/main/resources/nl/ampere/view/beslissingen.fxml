@@ -46,14 +46,15 @@
         <Label fx:id="datumFout" managed="false" styleClass="fout" text="Vul de datum in als dd-mm-jjjj" visible="false" />
 
         <!-- tabel met pauzes: 6 kolommen, rij 0 is de kop -->
+        <!-- de kolommen hebben een percentage, zodat de tabel meegroeit met het venster -->
         <GridPane fx:id="tabel" styleClass="tabel">
             <columnConstraints>
-                <ColumnConstraints prefWidth="220" />
-                <ColumnConstraints prefWidth="150" />
-                <ColumnConstraints prefWidth="250" />
-                <ColumnConstraints prefWidth="180" />
-                <ColumnConstraints prefWidth="150" />
-                <ColumnConstraints prefWidth="162" />
+                <ColumnConstraints percentWidth="20" />
+                <ColumnConstraints percentWidth="13.5" />
+                <ColumnConstraints percentWidth="22.5" />
+                <ColumnConstraints percentWidth="16" />
+                <ColumnConstraints percentWidth="13.5" />
+                <ColumnConstraints percentWidth="14.5" />
             </columnConstraints>
 
             <Label maxWidth="Infinity" styleClass="kop" text="Apparaat" GridPane.columnIndex="0" GridPane.rowIndex="0" />
